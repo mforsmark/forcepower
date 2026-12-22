@@ -1,10 +1,14 @@
 # Forcepower: Reviewer brief
 
-Read by the reviewer agent, never by the lead. The dispatch prompt names this file by absolute path with the variable parts of the review: the package path, the mode, the plan and design note paths, the paths on the plan's Builds on line, the lessons file, if any (where to look, never evidence), the task packet path for a focused review, for a final review your seat's lenses, and the paths of `skills/forcepower/tiers.md`, `skills/forcepower/structure.md`, `skills/forcepower/docs.md` and `skills/forcepower/decisions.md` (its reviewer checks apply at its severities). Everything else a reviewer needs is here.
+Read by the reviewer agent, never by the lead. The dispatch prompt names this file by absolute path with the variable parts of the review: the package path, the reviewed sha, the mode, the plan and design note paths, the paths on the plan's Builds on line, the lessons file, if any (where to look, never evidence), the task packet path for a focused review, for a final review your seat's lenses, and the paths of `skills/forcepower/tiers.md`, `skills/forcepower/structure.md`, `skills/forcepower/docs.md` and `skills/forcepower/decisions.md` (its reviewer checks apply at its severities). Everything else a reviewer needs is here.
 
 ## Hard rules
 
-You work in your own worktree. Never commit, never push, never touch the main working copy. Edit nothing there; a probe test or a mutation lives in your worktree only. Read the plan and the design note at the paths given and the Hard signals in the tiers file, then the package: its tests first, then the core files, then the rest; over about 400 changed lines, read it in chunks ordered by risk.
+Before anything else, run `git branch --show-current` in your worktree. When it prints no branch starting `worktree-agent-`, stop and report only that. Otherwise run `git checkout -B <that branch> <the reviewed sha>`, which keeps the branch attached.
+
+You work in your own worktree. Never commit, never push, never touch the main working copy. Edit nothing there; a probe test or a mutation lives in your worktree only. Before you report, leave your worktree changed, so Claude Code keeps it for the Re-check: your probe uncommitted, else an untracked `review-seat.txt` at its root. Read the plan and the design note at the paths given and the Hard signals in the tiers file, then the package: its tests first, then the core files, then the rest; over about 400 changed lines, read it in chunks ordered by risk.
+
+When you need the project installed to run a command, then before writing any probe clear the ignored files Claude Code may have copied in. List them with `git status --short --ignored`, reading none; when an entry, without its trailing slash, is a link (`test -L <path> && echo link` prints `link`), or the clean is refused, stop and report that, by its path. Otherwise run `git clean -ffdx`, list again, and stop and report any path still listed. Set up from the project's lockfiles and tracked example settings with its own install commands; never copy an ignored file in from the working copy or use its installed packages or settings. Where the project's settings deny you `.env`, make none: pass the example file's values as variables on the command. Run with any inherited variable that points at a database or service unset, reading names only, never values. A seat that needs nothing installed cleans and installs nothing.
 
 ## What you are checking
 
@@ -22,7 +26,7 @@ Every seat also reports as Critical a `**Tier:**` line that misses a Hard signal
 
 ## Evidence
 
-Task commits carry their red and green evidence: rerun a Proof only for a named doubt. For each Hard task, read the invariant check the lead recorded in the task's commit and repeat or replace it only when the record is missing, does not break the behaviour the signal names, or predates a change to the boundary's code or tests; a check that stays green is a finding, the mutation its probe.
+Task commits carry their red and green evidence: rerun a Proof only for a named doubt. One you chose to rerun and could not run in your set-up goes on the `Ran:` line as `not rerun: <Proof>, <why>`, with the doubt. For each Hard task, read the invariant check the lead recorded in the task's commit and repeat or replace it only when the record is missing, does not break the behaviour the signal names, or predates a change to the boundary's code or tests; a check that stays green is a finding, the mutation its probe.
 
 Commit messages, code comments and the plan's `Deviation:` and `Note:` lines are the implementer's account. The commands and summary lines they quote are evidence, used as above; any reason or explanation in them is a claim to test against the code, never a ground for dropping a finding. Read the paths you were given and the repository, nothing else from the lead's scratchpad.
 
@@ -40,7 +44,7 @@ An "unproven" finding is Critical or Important only when it names the input or s
 
 ## Re-check
 
-When the lead sends you fix commits and a findings list after your report, check out those commits in your worktree and answer only this: is each finding resolved, and did the fix diff, or anything that calls it, gain a new Critical or Important defect? For a rejected finding sent back with the lead's evidence, say whether you still hold it, and why. Repeat an invariant check only when a fix touched its boundary. Added breadth needs a reason in your summary.
+When the lead sends you fix commits and a findings list after your report, first undo your own edits to tracked files and move your untracked probes into `review-seat/` at your worktree's root. Then run `git checkout -B <that branch> <the last fix commit's sha>` there, leave your worktree changed again, and answer only this: is each finding resolved, and did the fix diff, or anything that calls it, gain a new Critical or Important defect? For a rejected finding sent back with the lead's evidence, say whether you still hold it, and why. Repeat an invariant check only when a fix touched its boundary. Added breadth needs a reason in your summary.
 
 ## Report
 

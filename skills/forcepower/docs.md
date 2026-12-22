@@ -8,7 +8,7 @@ CLAUDE.md loads in every session before the first message. It holds what a fresh
 
 ## The project's own rule
 
-When a stage needs the documentation folder or the limit, look in the CLAUDE.md and AGENTS.md at the repository root for two kinds of line: one naming a folder where design or architecture documentation lives, and one giving CLAUDE.md a line or size limit. A line that tells sessions to write documentation into CLAUDE.md itself names no folder and is not a rule. Without a folder line, long-form documents go to `docs/<area>.md`, where `<area>` is the component or feature the design names, the same word the design note's file name uses. Without a limit line, CLAUDE.md is over its limit when it is over 300 lines, counting the files it imports with `@`. This count is separate from the code counts in `skills/forcepower/sizes.md`, which leave documentation out.
+When a stage needs the documentation folder or the limit, look in the CLAUDE.md and AGENTS.md at the repository root for two kinds of line: one naming a folder where design or architecture documentation lives, and one giving CLAUDE.md a line or size limit. A line that tells sessions to write documentation into CLAUDE.md itself names no folder and is not a rule. Without a folder line, long-form documents go to `docs/<area>.md`, where `<area>` is the component or feature the design names, the same word the design note's file name uses. Without a limit line, CLAUDE.md is over its limit when it is over 200 lines, counting the files it imports with `@`. This count is separate from the code counts in `skills/forcepower/sizes.md`, which leave documentation out.
 
 ## Measuring and recording
 

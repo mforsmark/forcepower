@@ -1,6 +1,7 @@
 ---
 name: code-quality
 description: Use only when the user explicitly asks for a code-quality check, of the whole project or of one area, looking for AI-written mess; never on Forcepower's own initiative, so Forcepower never starts or offers it.
+disable-model-invocation: true
 ---
 
 # Forcepower: Code quality

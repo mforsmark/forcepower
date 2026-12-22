@@ -6,7 +6,7 @@
     {
       "name": "forcepower",
       "description": "Idea-to-shipped workflow for non-developers working with Claude Code: brainstorm, plan, implement, review, with two to four independent reviewers per branch, risk-tiered checks and plain-language gates, a whole-project review when you ask, a code-quality check of the whole project or one area when you ask, and a status view when you ask",
-      "version": "3.23.0",
+      "version": "3.24.0",
       "source": "./",
       "author": { "name": "mforsmark" }
     }

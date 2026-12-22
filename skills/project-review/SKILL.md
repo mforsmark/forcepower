@@ -1,6 +1,7 @@
 ---
 name: project-review
 description: Use only when the user explicitly asks for a review of the whole project, not of one branch or plan. Never start or offer it on your own initiative.
+disable-model-invocation: true
 ---
 
 # Forcepower: Project review

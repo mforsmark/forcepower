@@ -1,6 +1,6 @@
 ---
 name: forcepower
-description: Use when the user asks for Forcepower, or wants to take a feature from idea to shipped code and has not said which stage they are at.
+description: Use when the user asks for Forcepower, or wants to take a feature from idea to shipped code and has not said which stage they are at. A whole-project review or code-quality check asked for in words is answered with its command, `/forcepower:project-review` or `/forcepower:code-quality`, and nothing is started or reviewed in its place.
 ---
 
 # Forcepower
@@ -15,7 +15,7 @@ An idea-to-shipped workflow for a non-developer: a project start and four stages
 | 3 | `/forcepower:implement` | An approved plan file exists |
 | 4 | `/forcepower:review` | A finished branch, or a contract another task depends on, needs independent eyes |
 
-A review of the whole project is `/forcepower:project-review`, and a code-quality check of the whole project or one area is `/forcepower:code-quality`; each runs only when the user asks, neither is a stage, and Find the state never chooses them.
+A review of the whole project is `/forcepower:project-review`, and a code-quality check of the whole project or one area is `/forcepower:code-quality`; each starts only from its typed command, so when one is asked for in words, give that command alone in a fenced block and start nothing; each runs only when the user asks, neither is a stage, and Find the state never chooses them.
 
 Where the work stands, when the user asks, is `/forcepower:status`; it is not a stage, it changes nothing, and Find the state never chooses it.
 
